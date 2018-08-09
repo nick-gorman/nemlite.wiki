@@ -1,10 +1,10 @@
 # Nemlite function
 The dispatch engine is callable as a function:
 
-`import nemlite 
+`import nemlite` 
 
-price_by_state = nemlite.engine.run(input_generator, cbc_path, save_to=None, 
-                                    regions_to_price=None, feed_back=False)`
+`price_by_state = nemlite.engine.run(input_generator, cbc_path, save_to=None,` 
+                                    `regions_to_price=None, feed_back=False)`
 
 Where: 
 * input_generator is a generator that yields pandas dataframes containing the information required to run dispatch
