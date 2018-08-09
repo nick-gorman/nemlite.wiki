@@ -1,9 +1,9 @@
 # Nemlite function
 The dispatch engine is callable as a function:
 
-    `import nemlite` 
+    `import nemlite 
 
-    `price_by_state = nemlite.engine.run(input_generator, cbc_path, save_to=None,` 
+     price_by_state = nemlite.engine.run(input_generator, cbc_path, save_to=None, 
                                         `regions_to_price=None, feed_back=False)`
 
 Where: 
