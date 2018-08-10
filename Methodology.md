@@ -17,6 +17,8 @@ While frame work of a linear program easily implements the concept of a bid stac
 |    |    |    |   | . |   |   |
 | |a<sub>m1</sub>x<sub>1</sub>|a<sub>m2</sub>x<sub>2</sub>|a<sub>m2</sub>x<sub>2</sub>|...|a<sub>mn</sub>x<sub>n</sub>| => | b<sub>m</sub>|
 
+# Constructing the Objective Function
+
 # Constructing the Constraint Matrix
 In the modelling of the NEM dispatch process the construction of the constraint matrix is the most complicated task. Here the method used in Nemlite is broken down into steps that each describe the process of representing a particular aspect of the NEM inside the constraint martix.
 
@@ -54,8 +56,9 @@ In the modelling of the NEM dispatch process the construction of the constraint 
 ### Constraint RHS Data
 ### Constraint Penalty Factors
 
+# Solving the Linear Program
 
-
+# Calculating The Marginal Cost of Energy
 
 # References
   
