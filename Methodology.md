@@ -4,7 +4,7 @@ Many descriptions of the internal operation of the NEM reference concepts of the
 # Overview
 The simplest high level view of the internal operation of Nemlite (and by design the NEM) consists of two concepts, the objective function and the constraint matrix. The objective function describes the total operating cost of the market, it is linear and its assigns each system variable a cost coefficient. The constraint matrix consists of rows that are each a self contained linear inequality, these inequalities can describe simple bounds on single system variables, or create relationships between large sets of systems variable. Describing the market in this way allows for the application of a linear solver to minimise the cost of the system subject to an arbitrary number of linear constraints.
 
-|System Variables| x |
+|System Variables| x_{1}|
 |----------------|---|
 |    |    |    |    |    |
 
