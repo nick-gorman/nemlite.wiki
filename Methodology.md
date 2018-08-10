@@ -20,7 +20,42 @@ While frame work of a linear program easily implements the concept of a bid stac
 # Constructing the Constraint Matrix
 In the modelling of the NEM dispatch process the construction of the constraint matrix is the most complicated task. Here the method used in Nemlite is broken down into steps that each describe the process of representing a particular aspect of the NEM inside the constraint martix.
 
-## Constraints on Bidding
+## Dispatch Limits on Bids
+### Bid Quantities
+### Offer Availability 
+### Availability
+### Ramp Rates
+
+## Coupling of Unit Dispatch in Energy and FCAS Markets
+#### The FCAS Trapezium
+#### Joint Capacity Constraints
+#### Joint Ramping Constraints
+
+## Representing Regulated Interconnector
+### Piecewise representation
+### Calculating Segment Bounds
+### Calculating Segment Loss Factors
+### Attributing Loss Factors to Connected Regions
+### Constraining Segment Dispatch Order 
+
+## Representing Market Interconnectors
+### Link Bid Quantities 
+
+## Representing Regional Demand
+### Representing Generator and Load Contribution to Balancing Supply and Demand
+### Representing Interconnector Contribution to Balancing Supply and Demand
+### Representing Market Interconnector Contribution to Balancing Supply and Demand
+
+## Representing Generic Constraints
+### Connection Point Constraints
+### Regional Constraints
+### Interconnector Constraints
+### Merging Constraints
+### Constraint RHS Data
+### Constraint Penalty Factors
+
+
+
 
 # References
   
