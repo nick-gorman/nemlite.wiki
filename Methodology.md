@@ -53,7 +53,8 @@ Where x<sub>n</sub> to x<sub>n+9</sub> are the 10 system variables associated wi
 ## Coupling of Unit Dispatch in Energy and FCAS Markets
 To ensure that the co-dispatch of energy and FCAS markets is technically feasible a series of constraints that couple a dispatch unit's dispatch into the separate markets is needed. 
 #### The FCAS Trapezium
-The concept of the FCAS trapezium has previously been described in detail by AEMO [(AEMO, 2015)][refs]
+The concept of the FCAS trapezium has previously been described in detail by AEMO [(AEMO, 2015)][refs]. In brief it allows all dispatch units to define their own set of constraints that couple a set of FCAS bids to their set of energy bids. This is done by letting each dispatch unit offer 4 additional values with their FCAS bids, these are an enablement minimum value, an enablement maximum value, a low break point and a high break point. These together with the units total FCAS availability are used to define a set of three inequalities that confine a units dispatch to a trapezium shaped zone on the plane defined by units energy dispatch on the y-axis and the units FCAS dispatch (for a particular service) on the x-axis. These constraints can be thought of as the trapeziums lower slope, upper slope and  . . .
+   
 #### Joint Capacity Constraints
 #### Joint Ramping Constraints
 
