@@ -13,9 +13,9 @@ While frame work of a linear program easily implements the concept of a bid stac
 |    |    |    |    |    |   |   |
 |Objective Function |c<sub>1</sub>x<sub>1</sub>|c<sub>2</sub>x<sub>2</sub>|c<sub>2</sub>x<sub>2</sub>|...|c<sub>n</sub>x<sub>n</sub>| = | C |
 |    |    |    |    |    |   |   |
-|Constraint matrix |a<sub>11</sub>x<sub>1</sub>|a<sub>12</sub>x<sub>12</sub>|a<sub>12</sub>x<sub>2</sub>|...|a<sub>1n</sub>x<sub>n</sub>| => | b<sub>1</sub>|
+|Constraint matrix |a<sub>1,1</sub>x<sub>1</sub>|a<sub>1,2</sub>x<sub>1,2</sub>|a<sub>1,2</sub>x<sub>2</sub>|...|a<sub>1,n</sub>x<sub>n</sub>| => | b<sub>1</sub>|
 |    |    |    |   | . |   |   |
-| |a<sub>m1</sub>x<sub>1</sub>|a<sub>m2</sub>x<sub>2</sub>|a<sub>m2</sub>x<sub>2</sub>|...|a<sub>mn</sub>x<sub>n</sub>| => | b<sub>m</sub>|
+| |a<sub>m,1</sub>x<sub>1</sub>|a<sub>m,2</sub>x<sub>2</sub>|a<sub>m,2</sub>x<sub>2</sub>|...|a<sub>m,n</sub>x<sub>n</sub>| => | b<sub>m</sub>|
 
 # Constructing the Objective Function
 
@@ -23,9 +23,24 @@ While frame work of a linear program easily implements the concept of a bid stac
 In the modelling of the NEM dispatch process the construction of the constraint matrix is the most complicated task. Here the method used in Nemlite is broken down into steps that each describe the process of representing a particular aspect of the NEM inside the constraint martix.
 
 ## Dispatch Limits on Bids
+Each dispatch unit in the NEM submits can submit up to 10 bids for each service and for each dispatch interval, these are then implemented as system variable with the optimisation process determining how of each bid should be dispatched. The following sections outline the hard bounds placed on these variables by the constraint matrix.
 ### Bid Quantities
-### Offer Availability 
+The bid quantity is a particular upper bound placed on each system variable that represents a bid. For each bid in the market there is a corresponding constraint of the form:
+
+<p align="center"> a<sub>n,m</sub>x<sub>n</sub> <= b<sub>m</sub> </p>
+
+Where x<sub>n</sub> is the bid system variable, b<sub>m</sub> is the bid quantity and the coefficient a<sub>nm</sub> is always equal to 1.
+
+### Offer Availability
+Dispatch units also submit a maximum availability as part of their bid offer which places a bound on the dispatch of their combined bids. For each set of bids for a particular service there is a corresponding constraint of the form:
+
+<p align="center"> a<sub>n,m</sub>x<sub>n</sub> + ... + a<sub>n+9,m</sub>x<sub>n+9</sub> <= b<sub>m</sub> </p>
+
+Where x<sub>n</sub> to x<sub>n+9</sub> are the 10 system variables associated with a bid set, b<sub>m</sub> is the offered availability and the coefficients a<sub>n,m</sub> to a<sub>n+9,m</sub> are each always equal to 1.
+
 ### Availability
+Additionally to the offered availability another availability measure that includes variable generation's forecast availability is used. The resultant constraint is of the same form as above but with a differing right hand side value, hence only the most restrictive of the two constraints will be binding.
+
 ### Ramp Rates
 
 ## Coupling of Unit Dispatch in Energy and FCAS Markets
