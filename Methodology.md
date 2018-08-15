@@ -39,9 +39,16 @@ Dispatch units also submit a maximum availability as part of their bid offer whi
 Where x<sub>n</sub> to x<sub>n+9</sub> are the 10 system variables associated with a bid set, b<sub>m</sub> is the offered availability and the coefficients a<sub>n,m</sub> to a<sub>n+9,m</sub> are each always equal to 1.
 
 ### Availability
-Additionally to the offered availability another availability measure that includes variable generation's forecast availability is used. The resultant constraint is of the same form as above but with a differing right hand side value, hence only the most restrictive of the two constraints will be binding.
+Additionally to the offered availability another availability measure that includes variable generation's forecast availability is used. The resultant constraint is of the same form as above but with a differing right hand side value, hence only the most restrictive of the two constraints will be binding. An extra caveat is that while the offered availability exists for both energy and FCAS bids, this second availability exists only for energy bids.
 
 ### Ramp Rates
+Ramp rates place both an upper and lower bound on the sum of each set of energy bids. The upper and lower bounds have corresponding constraints of the form:
+
+<p align="center"> a<sub>n,m</sub>x<sub>n</sub> + ... + a<sub>n+9,m</sub>x<sub>n+9</sub> <= b<sub>m</sub> </p>
+
+<p align="center"> a<sub>n,m+1</sub>x<sub>n</sub> + ... + a<sub>n+9,m+1</sub>x<sub>n+9</sub> >= b<sub>m+1</sub> </p>
+
+Where x<sub>n</sub> to x<sub>n+9</sub> are the 10 system variables associated with a bid set. The constant b<sub>m</sub> is the generators initial operating level at the start of the dispatch interval plus the lesser of the offered and telemetered ramp up rates. The constant b<sub>m+1</sub> is the generators initial operating level at the start of the dispatch interval minus the lesser of the offered and telemetered ramp down rates. The coefficients a<sub>n,m</sub> to a<sub>n+9,m</sub> and a<sub>n,m+1</sub> to a<sub>n+9,m+1</sub> are each always equal to 1.
 
 ## Coupling of Unit Dispatch in Energy and FCAS Markets
 #### The FCAS Trapezium
