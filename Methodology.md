@@ -85,7 +85,7 @@ The concept of the FCAS trapezium has previously been described in detail by AEM
 # Calculating The Marginal Cost of Energy
 
 # References
-[refs]: https://github.com/nick-gorman/nem-data/wiki/Column-Summary#references
+[refs]: https://github.com/nick-gorman/nemlite/wiki/Methodology#references
 
 #### Guide to Ancillary Services in the National Electricity Market:
 http://www.aemo.com.au/Electricity/National-Electricity-Market-NEM/Security-and-reliability/Ancillary-services
