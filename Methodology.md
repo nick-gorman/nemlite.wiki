@@ -51,7 +51,9 @@ Ramp rates place both an upper and lower bound on the sum of each set of energy 
 Where x<sub>n</sub> to x<sub>n+9</sub> are the 10 system variables associated with a bid set. The constant b<sub>m</sub> is the generators initial operating level at the start of the dispatch interval plus the lesser of the offered and telemetered ramp up rates. The constant b<sub>m+1</sub> is the generators initial operating level at the start of the dispatch interval minus the lesser of the offered and telemetered ramp down rates. The coefficients a<sub>n,m</sub> to a<sub>n+9,m</sub> and a<sub>n,m+1</sub> to a<sub>n+9,m+1</sub> are each always equal to 1.
 
 ## Coupling of Unit Dispatch in Energy and FCAS Markets
+To ensure that the co-dispatch of energy and FCAS markets is technically feasible a series of constraints that couple a dispatch unit's dispatch into the separate markets is needed. 
 #### The FCAS Trapezium
+The concept of the FCAS trapezium has previously been described in detail by AEMO [(AEMO, 2015)][refs]
 #### Joint Capacity Constraints
 #### Joint Ramping Constraints
 
@@ -83,4 +85,8 @@ Where x<sub>n</sub> to x<sub>n+9</sub> are the 10 system variables associated wi
 # Calculating The Marginal Cost of Energy
 
 # References
+[refs]: https://github.com/nick-gorman/nem-data/wiki/Column-Summary#references
+
+#### Guide to Ancillary Services in the National Electricity Market:
+http://www.aemo.com.au/Electricity/National-Electricity-Market-NEM/Security-and-reliability/Ancillary-services
   
