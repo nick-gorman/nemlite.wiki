@@ -1,10 +1,49 @@
-# Introduction
-The goal of the Nemlite tool is to provide an open source option for modelling the dispatch process of the Australian National Electricity Market. Specifically it attempts to replicate the performance of the National Electricity Market Dispatch Engine (NEMDE). In order to accomplish this data on generator and load bids, interconnector capacities and losses, regional demand, FCAS requirements and network constraints are all considered. Other complexities such as fast start plant dispatch inflexibility profiles, re-runs for basslink instability region, non-physical losses and compliance status of plants are not considered.
+# Interface
+The goal of the Nemlite tool is to provide an open source option for modelling the dispatch procedure of the Australian National Electricity Market. Its primary interface is a python function that accepts a set of pandas dataframes that define the market to be dispatched and returns a set of pandas dataframes that detail the unit dispatch outcomes, interconnector flows and energy price. It also includes a supporting function that accepts two timestamps and returns a python generator object that yield the set of pandas data frames needed to run Nemlite for the intervals between the two timestamps.
 
-# Current Performance
-The performance of Nemlite is measured by preparing inputs for a 5 min dispatch based on Market Management System (MMS) data available from AEMO. Nemlite then uses these inputs to calculate energy prices for each region of the NEM, these prices are compared to the actual prices for this interval and so the error of Nemlite can be measured for a particular interval. Taking a set of intervals a distribution of errors can then be obtained, the figure below displays the error distribution for September 2017.
+## nemlite.run
+```python
+energy_prices, unit_dispatch, interconnector_flow = \ 
+    nemlite.run(dispatch_unit_information, dispatch_unit_capacity_bids, initial_conditions, 
+                regulated_interconnectors, regional_demand, dispatch_unit_price_bids,
+                regulated_interconnectors_loss_model, connection_point_constraints, 
+                interconnector_constraints, constraint_data, region_constraints, 
+                regulated_interconnector_loss_factor_model, market_interconnectors, 
+                market_interconnector_price_bids, market_interconnector_capacity_bids, 
+                market_cap_and_floor)
+```
+### Inputs
+#### dispatch_unit_information
+All dispatch units in the market must be present in this table.
 
-![Nemlite Backcast](https://github.com/nick-gorman/wiki_images/blob/master/NemliteError.JPG)
+|DUID|DISPATCHTYPE|CONNECTIONPOINTID|REGIONID|TRANSMISSIONLOSSFACTOR|DISTRIBUTIONLOSSFACTOR|
+|----|----|----| ----|----|----|
+|AGLHAL|GENERATOR|SHPS1| SA1|0.972|1.0|
+|APD01|LOAD|VAPD1|VIC1|1.012|1.0|
 
-# Nemlite and Error
-Any model used to represent the central dispatch process will probably contain some degree of error. Fortunately the open nature of data in the NEM allows this error to be quantified, as shown above. This naturally leads to the question of what meaning can be derived from the error distribution. Could this allow the use of p-values and other statistical tools when assessing the meaning of modelling results? This is an area of active investigation and we hope to post updated information soon. 
+#### dispatch_unit_capacity_bids
+All dispatch units to be dispatched in the market must be present in this table, but do not need to use all bidtypes.
+
+Notes: 
+* MAXAVAIL limits cumulative unit dispatch for each bidtype.
+* ENABLEMENTMIN, ENABLEMENTMAX, LOWBREAKPOINT and HIGHBREAKPOINT define the FCAS trapezium for non-ENERGY bidtypes, but should be set to zero for ENERGY.
+
+|DUID|BIDTYPE|MAXAVAIL|ENABLEMENTMIN|ENABLEMENTMAX|LOWBREAKPOINT|HIGHBREAKPOINT|BANDAVAIL1|BANDAVAIL2|BANDAVAIL3|BANDAVAIL4|BANDAVAIL5|BANDAVAIL6|BANDAVAIL7|BANDAVAIL8|BANDAVAIL9|BANDAVAIL10|
+|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|
+|AGLHAL|ENERGY|172|0.0|0.0|0.0|0.0|0|0|0|0|100|0|0|35|0|85|
+|APD01|LOWER5MIN|16|50.0|165.0|100.0|165.0|10|6|0|0|0|0|0|0|0|0|
+
+#### initial_conditions, 
+#### regulated_interconnectors, 
+#### regional_demand, 
+#### dispatch_unit_price_bids, 
+#### regulated_interconnectors_loss_model, 
+#### connection_point_constraints, 
+#### interconnector_constraints, 
+#### constraint_data, 
+#### region_constraints, 
+#### regulated_interconnector_loss_factor_model, 
+#### market_interconnectors, 
+#### market_interconnector_price_bids, 
+#### market_interconnector_capacity_bids, 
+#### market_cap_and_floor
