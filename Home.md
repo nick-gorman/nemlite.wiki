@@ -129,11 +129,30 @@ For each regulated interconnector each regional demand that impacts the intercon
 #### market_interconnectors
 For each market interconnector two link need to be defined in this table.
 
-|INTERCONNECTORID|LINKID|FROMREGION|TOREGION|FROM_REGION_TLF|TO_REGION_TLF|
-|----|----|----|----|----|----|
-|T-V-MNSP1|BLNKTAS|TAS1|VIC1|1.0|0.98740|
-|T-V-MNSP1|BLNKVIC|VIC1|TAS1|0.98740|1.0|
+|INTERCONNECTORID|LINKID|FROMREGION|TOREGION|FROM_REGION_TLF|TO_REGION_TLF|LHSFACTOR|
+|----|----|----|----|----|----|----|
+|T-V-MNSP1|BLNKTAS|TAS1|VIC1|1.0|0.98740|1|
+|T-V-MNSP1|BLNKVIC|VIC1|TAS1|0.98740|1.0|-1|
 
 #### market_interconnector_price_bids
+All market interconnector links must have their price bids defined in this table.
+
+|LINKID|PRICEBAND1|PRICEBAND2|PRICEBAND3|PRICEBAND4|PRICEBAND5|PRICEBAND6|PRICEBAND7|PRICEBAND8|PRICEBAND9|PRICEBAND10|
+|----|----|----|----|----|----|----|----|----|----|----|
+|BLNKTAS|-968.40|-299.99|-49.99|0.01|50.01|100.01|300.01|1000.01|5000.01|13500|
+|BLNKVIC|-1000.0|-300.00|-50.00|0.00|50.00|100.00|300.00|1000.00|5000.00|13500|
+
 #### market_interconnector_capacity_bids
+All market interconnector links must have their capacity bids defined in this table.
+
+|LINKID|PRICEBAND1|PRICEBAND2|PRICEBAND3|PRICEBAND4|PRICEBAND5|PRICEBAND6|PRICEBAND7|PRICEBAND8|PRICEBAND9|PRICEBAND10|
+|----|----|----|----|----|----|----|----|----|----|----|
+|BLNKTAS|0|0|0|594|0|0|0|0|0|0|
+|BLNKVIC|0|0|0|478|0|0|0|0|0|0|
+
 #### market_cap_and_floor
+The market must have its price cap (value of lost load) and price floor defined in this table.
+
+|VOLL|MARKETPRICEFLOOR|
+|---|---|
+|14200|-1000|
