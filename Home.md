@@ -33,11 +33,61 @@ Notes:
 |AGLHAL|ENERGY|172|0.0|0.0|0.0|0.0|0|0|0|0|100|0|0|35|0|85|
 |APD01|LOWER5MIN|16|50.0|165.0|100.0|165.0|10|6|0|0|0|0|0|0|0|0|
 
-#### initial_conditions, 
-#### regulated_interconnectors, 
-#### regional_demand, 
-#### dispatch_unit_price_bids, 
-#### regulated_interconnectors_loss_model, 
+#### initial_conditions
+All dispatch units to be dispatched in the market must be present in this table.
+
+Notes:
+* RAMPUPRATE and RAMPDOWNRATE are in MW per hour
+* AGCSTATUS, units are only considered for regulating FCAS if their AGCSTATUS is 1
+* RAISEREGENABLEMENTMAX, RAISEREGENABLEMENTMIN, LOWERREGENABLEMENTMAX and LOWEREGENABLEMENTMIN are the latest telemetered regulating FCAS trapezium values from the dispatch unit.
+* AVAILABILITY limits total unit ENERGY dispatch
+
+|DUID|AGCSTATUS|INITIALMW|RAMPDOWNRATE|RAMPUPRATE|AVAILABILITY|RAISEREGENABLEMENTMAX|RAISEREGENABLEMENTMIN|LOWERREGENABLEMENTMAX|LOWEREGENABLEMENTMIN|
+|---|----|----|----|----|----|----|----|----|----|
+|AGLHAL|0|0.0|600.0|600.0|172.0|0.0|0.0|0.0|0.0|
+|BRAEMAR1|0|161.4|360.0|360.0|162.0|159.0|97.0|159.7|97.0|
+
+#### interconnectors
+All interconnectors both regulated and market need to be defined in this table.
+Notes:
+* Interconnectors of type MNSP do not need LOSSCONSTANT, LOSSFLOWCOEFFICIENT or FROMREGIONLOSSSHARE defined in this table.
+
+|INTERCONNECTORID|REGIONFROM|REGIONTO|LOSSCONSTANT|LOSSFLOWCOEFFICIENT|FROMREGIONLOSSSHARE|ICTYPE|
+|---|---|---|---|---|---|---|
+|N-Q-MNSP1|NSW1|QLD1|1.08720|0.00179|0.41|REGULATED|
+|T-V-MNSP1|TAS1|VIC1|0|0|0|MNSP|
+
+#### regional_demand
+All regions need their demand defined in this table.
+
+|REGIONID|TOTALDEMAND|
+|---|---|
+|NSW1|8457.3|
+
+#### dispatch_unit_price_bids
+All dispatch units to be dispatched in the market must be present in this table, but do not need to use all bidtypes, but prices must be given for all bidtypes with capacity bids.
+
+Notes:
+* Price must be strictly increasing for each unit and bidtype.
+
+|DUID|BIDTYPE|PRICEBAND1|PRICEBAND2|PRICEBAND3|PRICEBAND4|PRICEBAND5|PRICEBAND6|PRICEBAND7|PRICEBAND8|PRICEBAND9|PRICEBAND10|
+|----|----|----|----|----|----|----|----|----|----|----|----|
+|AGLHAL|ENERGY|-982.0|0.0|273.79|362.17|411.27|489.83|568.39|1340.98|10388.45|13747.01|
+
+#### regulated_interconnectors_loss_model
+All regulated interconnector must have their loss segments defined in this table, no market interconnectors should be in this table. 
+
+Notes:
+* The lowest magnitude positive and negative segments are both implicitly defined to begin flow at 0 MW 
+* LOSSSEGMENT numbering should start at 1 and increase by increments of 1 with MWBREAKPOINT.
+
+|INTERCONNECTORID|LOSSSEGMENT|MWBREAKPOINT|
+|----|----|----|
+|N-Q-MNSP1|1|-250|
+|N-Q-MNSP1|2|-125|
+|N-Q-MNSP1|3|125|
+|N-Q-MNSP1|4|250|
+
 #### connection_point_constraints, 
 #### interconnector_constraints, 
 #### constraint_data, 
