@@ -88,12 +88,52 @@ Notes:
 |N-Q-MNSP1|3|125|
 |N-Q-MNSP1|4|250|
 
-#### connection_point_constraints, 
-#### interconnector_constraints, 
-#### constraint_data, 
-#### region_constraints, 
-#### regulated_interconnector_loss_factor_model, 
-#### market_interconnectors, 
-#### market_interconnector_price_bids, 
-#### market_interconnector_capacity_bids, 
+#### connection_point_constraints
+For any given generic constraint (GENCONID), if the constraint is to apply to a connection point then the factor and bidtype must be defined in this table. Rows should not be duplicated on a GENCONID, CONNECTIONPOINTID and BIDTYPE basis.
+
+|GENCONID|CONNECTIONPOINTID|FACTOR|BIDTYPE|
+|----|----|----|----|
+|DSNAP_DFS_V_NIL_3|NMR41M|-0.0753|ENERGY|
+
+#### interconnector_constraints
+For any given generic constraint (GENCONID), if the constraint is to apply to an interconnector then the factor and bidtype must be defined in this table. Rows should not be duplicated on a GENCONID and INTERCONNECTORID basis.
+
+|GENCONID|INTERCONNECTORID|FACTOR|
+|----|----|----|
+|DATASNAP|N-Q-MNSP1|1.0|
+
+#### constraint_data
+All generic constraints to be applied need to be defined in this table.
+
+|GENCONID|CONSTRAINTTYPE|RHS|GENERICCONSTRAINTWEIGHT| 
+|----|----|----|----|
+|DATASNAP|<=|10082.4|4|
+
+#### region_constraints
+For any given generic constraint (GENCONID), if the constraint is to apply to a region then the factor and bidtype must be defined in this table. Rows should not be duplicated on a GENCONID, BIDTYPE and REGIONID basis.
+
+Notes:
+* These constraints are used to define the market requirement for FCAS
+
+|GENCONID|REGIONID|FACTOR|BIDTYPE|
+|----|----|----|----|
+|L_I+LREG_0120|VIC1|1.0|LOWERREG|
+
+#### regulated_interconnector_loss_factor_model
+For each regulated interconnector each regional demand that impacts the interconnector dynamic loss factor needs to have a demand coefficient defined in this table.
+
+|INTERCONNECTORID|REGIONID|DEMANDCOEFFICIENT|
+|----|----|----|
+|NSW1-QLD1|QLD1|-0.0000020855|
+
+#### market_interconnectors
+For each market interconnector two link need to be defined in this table.
+
+|INTERCONNECTORID|LINKID|FROMREGION|TOREGION|FROM_REGION_TLF|TO_REGION_TLF|
+|----|----|----|----|----|----|
+|T-V-MNSP1|BLNKTAS|TAS1|VIC1|1.0|0.98740|
+|T-V-MNSP1|BLNKVIC|VIC1|TAS1|0.98740|1.0|
+
+#### market_interconnector_price_bids
+#### market_interconnector_capacity_bids
 #### market_cap_and_floor
