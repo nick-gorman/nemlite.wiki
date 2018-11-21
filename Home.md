@@ -156,3 +156,29 @@ The market must have its price cap (value of lost load) and price floor defined 
 |VOLL|MARKETPRICEFLOOR|
 |---|---|
 |14200|-1000|
+
+### Outputs
+#### energy_prices
+This table returns the prices in all the regions (states), note currently only the energy service is priced. 
+
+|State|Service|Price|
+|----|----|----|
+|NSW1|ENERGY|100.1|
+
+#### unit_dispatch
+This table return the dispatch for all unit and interconnector links. Note links will be listed under the column DUID.
+
+|DUID|BIDTYPE|CAPACITYBAND|BID|INDEX|PRICE|DISPATCHED|
+|----|----|----|----|----|----|----|
+|BLUFF|ENERGY|BANDAVAIL1|53|5|-986.3|7.492|
+
+#### interconnector flow
+This table returns the flow values for all regulated interconnectors by segment number. Note values are duplicated so the lhs coefficient for the two connected regions can be shown.
+
+|INTERCONNECTORID|DIRECTION|REGIONID|BIDTYPE|LOSSSEGMENT|MWBREAKPOINT|INDEX|MEANVALUE|UPPERBOUND|LHSCOEFFICIENTS|RHSCONSTANT|ROWINDEX|FROMREGIONLOSSSHARE|DISPATCHED|
+|----|----|----|----|----|----|----|----|----|----|----|----|----|----|
+|N-Q-MNSP1|REGIONFROM|NSW1|ENERGY|34|0|1764|0|0|-1.053092|7648.82|4405|0.52|0|
+
+
+
+
